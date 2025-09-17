@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.rayalafoodapp.screens.HomeScreen
 import com.example.rayalafoodapp.ui.theme.RAyalaFoodAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,12 +20,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RAyalaFoodAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                HomeScreen(
+                    userName = "Roierr",
+                    onLogout = {
+                        finishAffinity()
+                    }
+                )
             }
         }
     }
@@ -42,6 +43,9 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     RAyalaFoodAppTheme {
-        Greeting("Android")
+        HomeScreen(
+            userName = "Roierr",
+            onLogout = { }
+        )
     }
 }
